@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone-Based NDVI for Crop Health Monitoring</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 Drone-Based NDVI for Crop Health Monitoring</h1>
+            <p class="subtitle">Upload crop images to analyze health status using NDVI technology</p>
+        </header>
+
+        <div class="main-content">
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📷</div>
+                    <h3>Drop or click to browse</h3>
+                    <p>Supports JPG, PNG, and other common image formats</p>
+                    <input type="file" id="fileInput" accept="image/*" multiple style="display: none;">
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Choose Images
+                    </button>
+                </div>
+                <div id="uploadProgress" class="upload-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Processing...</p>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Recent Results</h2>
+                <div id="resultsGrid" class="results-grid"></div>
+            </section>
+
+            <section class="stats-section">
+                <h2>Session Statistics</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalImages">0</div>
+                        <div class="stat-label">Total Images</div>
+                    </div>
+                    <div class="stat-card healthy">
+                        <div class="stat-value" id="healthyCount">0</div>
+                        <div class="stat-label">Healthy Crops</div>
+                    </div>
+                    <div class="stat-card unhealthy">
+                        <div class="stat-value" id="unhealthyCount">0</div>
+                        <div class="stat-label">Unhealthy Crops</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgNDVI">0.00</div>
+                        <div class="stat-label">Avg NDVI Value</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="heatmap-section">
+                <h2>Health Distribution Heatmap</h2>
+                <div class="canvas-container">
+                    <canvas id="heatmapCanvas"></canvas>
+                </div>
+                <div class="legend">
+                    <span class="legend-item">
+                        <span class="legend-color healthy"></span>
+                        Healthy (NDVI > 0.3)
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color unhealthy"></span>
+                        Unhealthy (NDVI ≤ 0.3)
+                    </span>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <h2>NDVI Trend Analysis</h2>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </section>
+
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="resetSession()">Reset Session</button>
+                <button class="btn-secondary" onclick="refreshStats()">Refresh Statistics</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Deep Learning & Computer Vision | NDVI-Based Crop Health Monitoring</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
